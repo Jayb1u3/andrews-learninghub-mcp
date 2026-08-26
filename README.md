@@ -1,4 +1,4 @@
-# Andrews LearningHub MCP
+# LearningHub MCP
 
 A dependency-free, local Model Context Protocol (MCP) server providing read-only access to LearningHub (Moodle): courses, deadlines, course contents, assignments, submission state, gradebook displays, files, notifications, and forums.
 
