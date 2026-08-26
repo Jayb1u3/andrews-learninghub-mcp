@@ -1,8 +1,8 @@
 # Andrews LearningHub MCP
 
-A dependency-free, local Model Context Protocol (MCP) server providing read-only access to Andrews University's LearningHub (Moodle): courses, deadlines, course contents, assignments, submission state, gradebook displays, files, notifications, and forums.
+A dependency-free, local Model Context Protocol (MCP) server providing read-only access to LearningHub (Moodle): courses, deadlines, course contents, assignments, submission state, gradebook displays, files, notifications, and forums.
 
-> **Community project:** This repository is not an official Andrews University, LearningHub, Moodle, SAML, Duo, or Anthology product. Users remain responsible for following institutional policies and protecting their accounts.
+> **Community project:** This repository is not an official LearningHub, Moodle, SAML, Duo, or Anthology product. Users remain responsible for following institutional policies and protecting their accounts.
 
 ## What it provides
 
