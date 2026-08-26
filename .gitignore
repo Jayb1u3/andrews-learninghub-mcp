@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+auth.json
+preferences.json
+connect_result.json
+token_redirect.txt
+handler.applescript
+HermesLH.app/
+downloads/
+files/
+*.part
+server.py.bak-*
+manifest.yaml.bak-*

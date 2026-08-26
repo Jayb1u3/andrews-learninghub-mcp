@@ -1,0 +1,13 @@
+manifest_version: 1
+name: learninghub
+description: Read-only Andrews LearningHub access for the locally authenticated user; gradebook displays are explicitly nonofficial.
+source: https://learninghub.andrews.edu
+transport:
+  type: stdio
+  command: /usr/bin/python3
+  args:
+    - ${userHome}/.hermes/mcp-servers/learninghub/server.py
+  version: "1.3.0"
+auth:
+  type: none
+post_install: Run status, then connect for the target user's SAML/Duo login. Never share auth.json, preferences.json, callback artifacts, logs, or downloads.

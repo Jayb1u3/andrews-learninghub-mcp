@@ -1,0 +1,10 @@
+mcp_servers:
+  learninghub:
+    command: /usr/bin/python3
+    args:
+      - ${userHome}/.hermes/mcp-servers/learninghub/server.py
+    connect_timeout: 30
+    timeout: 300
+    supports_parallel_tool_calls: true
+    sampling:
+      enabled: false
