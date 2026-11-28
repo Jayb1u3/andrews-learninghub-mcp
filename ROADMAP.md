@@ -4,7 +4,8 @@ This roadmap describes intended direction, not guaranteed dates. Account safety,
 
 ## Current baseline
 
-- Fifteen read-only workflow tools covering auth, courses, deadlines, contents, assignments, submissions, gradebook displays, files, forums, and study snapshots
+- Twenty-two read-only workflow tools covering auth, courses, deadlines, calendar, contents, assignments, submissions, completion, gradebook displays, files, syllabus discovery, forums, the user's own conversations, profile, badges, and study snapshots
+- Capability-aware REST layer: the authenticated service's own function catalog gates each call, so unavailable Moodle functions fail with a clear, non-retrying explanation instead of a generic error
 - Per-installation durable Moodle token with preferred SAML/Duo browser login and validated `save_token` fallback
 - Pure Python standard-library stdio server
 - Synthetic unit, schema-matrix, adversarial, protocol, and secret/runtime-artifact gates
@@ -13,8 +14,7 @@ This roadmap describes intended direction, not guaranteed dates. Account safety,
 ## Near term
 
 - Expand synthetic coverage for Moodle function availability and response-shape drift
-- Add explicit tests for atomic auth writes and cross-installation identity isolation
-- Improve token-bearing URL redaction in all failure paths
+- Add explicit tests for cross-installation identity isolation
 - Publish supported Python, macOS, Moodle, and Hermes compatibility per release
 - Add release tags and generated checksums
 

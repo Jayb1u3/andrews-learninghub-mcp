@@ -1,12 +1,12 @@
 # LearningHub MCP
 
-A dependency-free, local Model Context Protocol (MCP) server providing read-only access to LearningHub (Moodle): courses, deadlines, course contents, assignments, submission state, gradebook displays, files, notifications, and forums.
+A dependency-free, local Model Context Protocol (MCP) server providing read-only access to LearningHub (Moodle): courses, deadlines, calendar, course contents, assignments, submission state, completion, gradebook displays, files, syllabus discovery, forums, the user's own conversations, profile, and badges.
 
 > **Community project:** This repository is not an official LearningHub, Moodle, SAML, Duo, or Anthology product. Users remain responsible for following institutional policies and protecting their accounts.
 
 ## What it provides
 
-The server exposes fifteen workflow-oriented tools:
+The server exposes twenty-two workflow-oriented tools:
 
 | Tool | Use it for |
 |---|---|
@@ -25,8 +25,15 @@ The server exposes fifteen workflow-oriented tools:
 | `download` | Download a user-authorized course file to a local destination |
 | `forums` | List forums in one course |
 | `discussions` | List discussions or read discussion posts |
+| `calendar` | Read calendar events site-wide or per course, including full descriptions |
+| `completion` | Read course-completion summary and activity-level completion states |
+| `messages` | Read the user's own Moodle conversations (`mode=list` / `mode=thread`) |
+| `profile` | Read the authenticated account profile and private-file quota |
+| `badges` | List badges awarded to the authenticated student |
+| `get_syllabus` | Locate a course syllabus (Moodle file or Andrews `ausyllabus` activity) |
+| `download_syllabus` | Download a course's syllabus file, or report the browser step when only an `ausyllabus` URL exists |
 
-The Moodle integration is read-only. `download` writes a selected file locally; it does not alter LearningHub. There are no submit, upload, grade-change, message-send, enrollment-change, or forum-post tools.
+The Moodle integration is read-only. `download` and `download_syllabus` write a selected file locally; they do not alter LearningHub. There are no submit, upload, grade-change, message-send, enrollment-change, or forum-post tools. `messages` reads the user's own conversations only — it cannot send, mark read, mute, favourite, block, or delete, and it omits roster and profile fields of other participants.
 
 ## Privacy and authentication boundary
 
@@ -128,7 +135,7 @@ Use an absolute interpreter path. The server has no third-party Python dependenc
 hermes mcp test learninghub
 ```
 
-A successful test should discover fifteen tools even when no token exists. Start a fresh Hermes session or run `/reload-mcp` on a surface that supports it.
+A successful test should discover twenty-two tools even when no token exists. Start a fresh Hermes session or run `/reload-mcp` on a surface that supports it.
 
 ## Authenticate the current user
 

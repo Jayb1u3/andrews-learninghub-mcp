@@ -1,13 +1,48 @@
 manifest_version: 1
 name: learninghub
-description: Read-only Andrews LearningHub access for the locally authenticated user; gradebook displays are explicitly nonofficial.
+description: Read-only Andrews LearningHub (Moodle) access for the locally authenticated user — courses, course context, calendar, completion, assignments, submissions, files, forum discussions and posts, conversations, profile, badges, and syllabus discovery. Gradebook displays are explicitly nonofficial.
 source: https://learninghub.andrews.edu
+
+# Pure-standard-library stdio server. The absolute system Python path preserves
+# Python 3.9 compatibility and survives Hermes gateway venv rebuilds.
 transport:
   type: stdio
   command: /usr/bin/python3
   args:
     - ${userHome}/.hermes/mcp-servers/learninghub/server.py
-  version: "1.3.0"
+  version: "1.6.1-contextual-reads"
+
+# Hermes itself supplies no credential. The MCP's `connect` tool performs the
+# one-time SAML/Duo mobile-token flow and stores auth.json with mode 0600.
 auth:
   type: none
-post_install: Run status, then connect for the target user's SAML/Duo login. Never share auth.json, preferences.json, callback artifacts, logs, or downloads.
+
+# Leave tools.default_enabled unset: all 22 tools are intentionally available.
+# No Moodle mutation is exposed; local file download is the only write.
+
+post_install: |
+  Backend: Andrews University LearningHub at https://learninghub.andrews.edu.
+
+  Authentication is managed inside the MCP, not by Hermes transport auth:
+  - Run the `status` tool first.
+  - If disconnected, run `connect` and complete the one-time SAML/Duo browser flow.
+  - The resulting Moodle mobile token is stored locally in auth.json (mode 0600),
+    written atomically and owner-only.
+
+  Course relevance and academic timezone are configured in preferences.json next
+  to server.py. Never share auth.json, preferences.json, callback artifacts, logs,
+  or downloads.
+
+  Downloads remain read-only against Moodle. When the user has not named a save
+  location, the calling agent should ask before downloading; the managed fallback
+  inbox is ~/.hermes/learninghub/files/.
+
+  Grade semantics:
+  - LearningHub values are Moodle gradebook displays, never official transcript grades.
+  - Overview calls return provenance, finality, shell timing, and a five-minute snapshot id.
+  - Stale/resource shells are excluded unless include_nonacademic=true.
+  - Use course_id mode for item-level gradebook population diagnostics.
+
+  Verify with:
+    /usr/bin/python3 test_server.py
+    /usr/bin/python3 scripts/protocol_smoke.py
